@@ -1,0 +1,450 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background: #33052c; /* dark pink gradient */
+  color: #ffc1e3; /* soft pink text */
+}
+
+/* Container for all slides */
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* Ensure it covers at least the viewport height */
+  display: flex;
+  flex-direction: column; /* Allow slides to stack */
+  justify-content: center;
+}
+
+/* Each slide fills the screen */
+.slide {
+  position: absolute;
+  width: 100%;
+  min-height: 100vh; /* Ensure each slide takes at least full height */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+  transition: opacity 1s ease, transform 1s ease;
+  text-align: center;
+}
+
+/* Active slide */
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Slide content wrapper */
+.content-box {
+  background-color: rgba(255, 192, 203, 0.15); /* translucent soft pink */
+  border: 2px solid #ff79b0; /* pink border */
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(255, 105, 180, 0.5);
+  max-width: 700px;
+  text-align: center;
+  color: #ffd6e8; /* light pink text */
+  z-index: 1;
+}
+
+/* Headings */
+.slide h1, .slide h2 {
+  font-size: 2.5rem;
+  color: #ff69b4; /* hot pink */
+  margin-bottom: 20px;
+  text-shadow: 0 0 5px #ff69b4aa;
+}
+
+/* Paragraph */
+.slide p {
+  font-size: 1.2rem;
+  color: #ffc1e3;
+  max-width: 600px;
+  margin-bottom: 40px;
+  text-shadow: 0 0 3px #ff69b4bb;
+}
+
+/* Buttons */
+.next-btn {
+  background-color: #ff69b4; /* hot pink */
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.6);
+}
+
+.next-btn:hover {
+  background-color: #ff3d91;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .slide h1, .slide h2 {
+    font-size: 2rem;
+  }
+
+  .slide p {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+}
+
+/* Hearts background */
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff69b4; /* hot pink */
+  transform: rotate(45deg);
+  animation: floatUp 10s infinite ease-in;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 2px #ff3d91);
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff69b4;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 2px #ff3d91);
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: -10px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(45deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Random positions for hearts */
+.heart:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.heart:nth-child(2) {
+  left: 30%;
+  animation-delay: 2s;
+}
+.heart:nth-child(3) {
+  left: 50%;
+  animation-delay: 4s;
+}
+.heart:nth-child(4) {
+  left: 70%;
+  animation-delay: 1s;
+}
+.heart:nth-child(5) {
+  left: 90%;
+  animation-delay: 3s;
+}
+
+#memory-game {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.memory-card {
+  width: 80px;
+  height: 80px;
+  perspective: 1000px;
+  cursor: pointer;
+  position: relative;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.memory-card.flip .card-inner {
+  transform: rotateY(180deg);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+/* Front (emoji) */
+.front {
+  background-color: #fff;
+  box-shadow: 0 0 8px #ff69b4;
+  transform: rotateY(180deg);
+  font-size: 50px;
+}
+
+/* Back (pink side) */
+.back {
+  background-color: #ff69b4;
+  box-shadow: 0 0 12px #ff1493;
+}
+
+#confetti-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1000;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: pink;
+  opacity: 0.9;
+  border-radius: 50%;
+  animation: confetti-fall 3s ease forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(150vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#volume-control {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: rgba(255, 192, 203, 0.15);
+  border: 2px solid #ff79b0;
+  padding: 10px 20px;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.6);
+  color: #ffd6e8;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#volume-slider {
+  width: 120px;
+  cursor: pointer;
+}
+
+#distance-game {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 100px;
+  margin: 20px auto;
+  background: rgba(255, 192, 203, 0.1);
+  border: 2px dashed #ff69b4;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+#player, #obstacle, #goal {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+}
+
+#player {
+  left: 20px;
+  transition: left 0.1s linear;
+}
+
+#goal {
+  right: 10px;
+}
+
+#obstacle {
+  right: 100px;
+  animation: moveObstacle 4s linear infinite;
+}
+
+@keyframes moveObstacle {
+  0% { right: -50px; }
+  100% { right: 100%; }
+}
+
+#game-message {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #ffc1e3;
+}
+
+/* Style for the Restart button */
+#restartBtn {
+  background-color: #ff69b4; /* hot pink */
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.6);
+  display: inline-block; /* just to be safe */
+}
+
+#restartBtn:hover {
+  background-color: #ff3d91;
+}
+
+.floating-flowers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-item {
+  position: absolute;
+  animation-name: floatDown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  opacity: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes floatDown {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#typewriter-text::after {
+  content: '|';
+  animation: blink 1s step-start infinite;
+  color: #ff69b4;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+#starter-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #3b0d3b, #2a0d28);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.starter-content {
+  text-align: center;
+  color: #ffc1e3;
+}
+
+#starter-screen h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px #ff69b4aa;
+}
+
+#open-present-btn {
+  background-color: #ff69b4;
+  color: white;
+  border: none;
+  padding: 20px 40px;
+  font-size: 1.2rem;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+}
+
+#open-present-btn:hover {
+  background-color: #ff3d91;
+}
+
+/* Only apply margin-top to Slide 6's content-box */
+#slide-6 .content-box {
+  margin-top: 10%;
+}
+
+#slide-8 .content-box {
+  margin-top: 20%;
+}
